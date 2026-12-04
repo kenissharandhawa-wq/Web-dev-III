@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secure Connect Lab 4</title>
+
+    <style>
+    * {
+    box-sizing: border-box;
+}
+
+:root {
+    --text: #263c3b;
+    --muted: #718583;
+    --accent: #438f85;
+    --glass: rgba(255, 255, 255, 0.48);
+    --border: rgba(255, 255, 255, 0.85);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            ellipse at 10% 15%,
+            #c6e5df 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 90% 85%,
+            #f3d6ce 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 10%,
+            #e0eee7 0%,
+            transparent 40%
+        ),
+        #f6f3ed;
+
+    background-attachment: fixed;
+}
+
+.wrap {
+    max-width: 1250px;
+    margin: auto;
+    padding: 32px 28px;
+}
+
+/* Header */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 4px 24px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(80, 120, 110, 0.15);
+}
+
+h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    color: #294b46;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+header::after {
+    content: "SECURE WORKSPACE";
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #438f85;
+    padding: 10px 16px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--border);
+}
+
+/* Main layout */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+    margin-top: 22px;
+}
+
+/* Glass cards */
+
+.card {
+    position: relative;
+    min-width: 0;
+    padding: 25px;
+    border-radius: 24px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.65),
+        rgba(255, 255, 255, 0.25)
+    );
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    border: 1px solid var(--border);
+
+    box-shadow:
+        0 8px 30px rgba(65, 100, 90, 0.07),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+
+    transition: box-shadow 0.25s ease;
+}
+
+.card:hover {
+    box-shadow:
+        0 12px 35px rgba(65, 100, 90, 0.11),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.card:nth-child(2) {
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.65),
+        rgba(194, 229, 219, 0.3)
+    );
+}
+
+.card:nth-child(3) {
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.65),
+        rgba(246, 218, 207, 0.3)
+    );
+}
+
+.card:last-child {
+    grid-column: 1 / -1;
+}
+
+/* Section headings */
+
+h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    margin: 0 0 20px;
+}
+
+h2::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #73b8aa;
+}
+
+.card h2:not(:first-child) {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(80, 120, 110, 0.12);
+}
+
+/* Input fields */
+
+input,
+textarea,
+button {
+    font: inherit;
+    width: 100%;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 5px 0 10px;
+    outline: none;
+}
+
+input,
+textarea {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 6px rgba(70, 100, 90, 0.03);
+    transition: 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #758985;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #83bdb1;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 0 3px rgba(91, 161, 147, 0.1);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Buttons */
+
+button {
+    cursor: pointer;
+    font-weight: 500;
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #65aa9e,
+        #438f85
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+    box-shadow:
+        0 4px 12px rgba(67, 143, 133, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+
+    transition: 0.2s ease;
+}
+
+button:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 2px solid #438f85;
+    outline-offset: 3px;
+}
+
+button.secondary {
+    color: #456c64;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 3px 10px rgba(65, 100, 90, 0.05);
+}
+
+button.danger {
+    background: rgba(224, 139, 139, 0.2);
+    color: #a14d4d;
+    width: auto;
+    margin-left: 6px;
+    box-shadow: none;
+}
+
+button.small {
+    width: auto;
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+/* Notes */
+
+ul {
+    padding: 0;
+    list-style: none;
+    margin: 15px 0 0;
+}
+
+li {
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    overflow-wrap: anywhere;
+}
+
+li b {
+    font-weight: 600;
+    color: #345e55;
+}
+
+/* Live chat */
+
+.chatlog {
+    height: 230px;
+    overflow: auto;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.chatlog:empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chatlog:empty::before {
+    content: "Your conversations will appear here";
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.chatlog p {
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 14px;
+    margin: 8px 0;
+    border-radius: 12px 12px 12px 3px;
+    background: rgba(194, 229, 219, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    overflow-wrap: anywhere;
+}
+
+.chatlog b {
+    color: #387b70;
+}
+
+/* Status section */
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.status {
+    padding: 16px;
+    margin-top: 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    color: #456c64;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 220px;
+    overflow: auto;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b4d4cc;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Responsive layout */
+
+@media (max-width: 950px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wrap {
+        padding: 20px 16px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+    <div class="wrap">
+
+        <header>
+            <h1>Secure Connect</h1>
+        </header>
+
+        <div class="grid">
+
+            <section class="card">
+
+                <h2>1. Signup</h2>
+
+                <input id="name" placeholder="Username">
+
+                <input
+                    id="signupEmail"
+                    type="email"
+                    placeholder="Email"
+                >
+
+                <input
+                    id="signupPassword"
+                    type="password"
+                    placeholder="Password (min 6)"
+                >
+
+                <button id="signup">Create Account</button>
+
+                <h2>2. Login</h2>
+
+                <input
+                    id="loginEmail"
+                    type="email"
+                    placeholder="Email"
+                >
+
+                <input
+                    id="loginPassword"
+                    type="password"
+                    placeholder="Password"
+                >
+
+                <button id="login">Login</button>
+
+                <button id="logout" class="secondary">
+                    Logout
+                </button>
+
+                <p id="session" class="muted">
+                    Not logged in
+                </p>
+
+            </section>
+
+
+            <section class="card">
+
+                <h2>3. Protected Notes</h2>
+
+                <input id="title" placeholder="Note title">
+
+                <textarea
+                    id="content"
+                    placeholder="Note content"
+                ></textarea>
+
+                <button id="addNote">Add Note</button>
+
+                <button id="refresh" class="secondary">
+                    Refresh My Notes
+                </button>
+
+                <ul id="notes"></ul>
+
+            </section>
+
+
+            <section class="card">
+
+                <h2>4. Live Chat</h2>
+
+                <p class="muted">
+                    Open in two browser tabs with logged-in users to test.
+                </p>
+
+                <div id="chatlog" class="chatlog"></div>
+
+                <input
+                    id="message"
+                    maxlength="500"
+                    placeholder="Type a message"
+                >
+
+                <button id="send">Send Message</button>
+
+                <p id="chatStatus" class="muted">
+                    Login to connect
+                </p>
+
+            </section>
+
+
+            <section class="card">
+
+                <h2>API / Event Status</h2>
+
+                <p class="muted">
+                    All notes routes require a Bearer token.
+                    Admin users can call GET /api/admin/users.
+                </p>
+
+                <div id="status" class="status">
+                    Ready.
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+
+        let token = sessionStorage.getItem('token') || '';
+        let socket = null;
+
+        const $ = id => document.getElementById(id);
+
+        const show = (x) => {
+            $('status').textContent =
+                typeof x === 'string'
+                    ? x
+                    : JSON.stringify(x, null, 2);
+        };
+
+
+        async function api(url, method = 'GET', body) {
+
+            try {
+
+                const r = await fetch(url, {
+                    method,
+
+                    headers: {
+                        'Content-Type': 'application/json',
+
+                        ...(token
+                            ? { Authorization: 'Bearer ' + token }
+                            : {})
+                    },
+
+                    ...(body
+                        ? { body: JSON.stringify(body) }
+                        : {})
+                });
+
+                const data = await r.json();
+
+                if (!r.ok) {
+                    throw Error(data.message || 'Request failed');
+                }
+
+                show(data);
+
+                return data;
+
+            } catch (e) {
+
+                show(e.message);
+
+                return null;
+            }
+        }
+
+
+        function connect() {
+
+            if (socket) {
+                socket.disconnect();
+            }
+
+            if (!token) {
+                return;
+            }
+
+            socket = io({
+                auth: { token }
+            });
+
+            socket.on('connect', () => {
+                $('chatStatus').textContent =
+                    'Connected to general room';
+            });
+
+            socket.on('connect_error', e => {
+                $('chatStatus').textContent = e.message;
+            });
+
+            socket.on('chat:message', m => {
+
+                const p = document.createElement('p');
+                const b = document.createElement('b');
+
+                b.textContent = m.username + ': ';
+
+                p.append(
+                    b,
+                    document.createTextNode(m.text)
+                );
+
+                $('chatlog').append(p);
+
+                $('chatlog').scrollTop =
+                    $('chatlog').scrollHeight;
+            });
+        }
+
+
+        $('signup').onclick = () => {
+
+            return api('/api/auth/signup', 'POST', {
+
+                username: $('name').value,
+                email: $('signupEmail').value,
+                password: $('signupPassword').value
+
+            });
+        };
+
+
+        $('login').onclick = async () => {
+
+            const d = await api('/api/auth/login', 'POST', {
+
+                email: $('loginEmail').value,
+                password: $('loginPassword').value
+
+            });
+
+            if (d) {
+
+                token = d.token;
+
+                sessionStorage.setItem('token', token);
+
+                $('session').textContent =
+                    'Logged in: ' +
+                    d.user.username +
+                    ' (' + d.user.role + ')';
+
+                connect();
+
+                loadNotes();
+            }
+        };
+
+
+        $('logout').onclick = () => {
+
+            token = '';
+
+            sessionStorage.removeItem('token');
+
+            if (socket) {
+                socket.disconnect();
+            }
+
+            $('session').textContent = 'Not logged in';
+
+            $('chatStatus').textContent = 'Login to connect';
+
+            $('notes').replaceChildren();
+
+            show('Logged out');
+        };
+
+
+        async function loadNotes() {
+
+            const notes = await api('/api/notes');
+
+            if (!notes) {
+                return;
+            }
+
+            $('notes').replaceChildren();
+
+            notes.forEach(n => {
+
+                const li = document.createElement('li');
+
+                const b = document.createElement('b');
+
+                b.textContent = n.title + ' — ';
+
+                const span = document.createElement('span');
+
+                span.textContent = n.content;
+
+
+                const edit = document.createElement('button');
+
+                edit.className = 'small';
+
+                edit.textContent = 'Edit';
+
+                edit.onclick = async () => {
+
+                    const title = prompt('New title', n.title);
+
+                    if (title === null) {
+                        return;
+                    }
+
+                    const content = prompt('New content', n.content);
+
+                    if (content === null) {
+                        return;
+                    }
+
+                    if (
+                        await api('/api/notes/' + n.id, 'PUT', {
+                            title,
+                            content
+                        })
+                    ) {
+                        loadNotes();
+                    }
+                };
+
+
+                const del = document.createElement('button');
+
+                del.className = 'danger small';
+
+                del.textContent = 'Delete';
+
+                del.onclick = async () => {
+
+                    if (
+                        confirm('Delete this note?') &&
+                        await api('/api/notes/' + n.id, 'DELETE')
+                    ) {
+                        loadNotes();
+                    }
+                };
+
+
+                li.append(
+                    b,
+                    span,
+                    document.createTextNode(' '),
+                    edit,
+                    del
+                );
+
+                $('notes').append(li);
+            });
+        }
+
+
+        $('addNote').onclick = async () => {
+
+            if (
+                await api('/api/notes', 'POST', {
+
+                    title: $('title').value,
+                    content: $('content').value
+
+                })
+            ) {
+
+                $('title').value = '';
+
+                $('content').value = '';
+
+                loadNotes();
+            }
+        };
+
+
+        $('refresh').onclick = loadNotes;
+
+
+        $('send').onclick = () => {
+
+            if (!socket?.connected) {
+                return show('Login and connect first');
+            }
+
+            const text = $('message').value.trim();
+
+            if (text) {
+
+                socket.emit('chat:message', { text });
+
+                $('message').value = '';
+            }
+        };
+
+
+        if (token) {
+
+            api('/api/profile').then(d => {
+
+                if (d) {
+
+                    $('session').textContent =
+                        'Logged in: ' +
+                        d.user.username +
+                        ' (' + d.user.role + ')';
+
+                    connect();
+
+                    loadNotes();
+
+                } else {
+
+                    $('logout').click();
+                }
+            });
+        }
+
+    </script>
+
+</body>
+
+</html>
